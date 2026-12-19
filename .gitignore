@@ -16,16 +16,6 @@ relay/duit-core
 brain/target/
 brain/*.pdb
 
-# Android build artifacts & local SDK/signing config
-android/.gradle/
-android/build/
-android/*/build/
-android/local.properties
-*.apk
-*.aab
-*.keystore
-*.jks
-
 # WhatsApp session data
 *.db
 *.sqlite

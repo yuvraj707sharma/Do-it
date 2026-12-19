@@ -6,13 +6,13 @@
   <img src="assets/duit_mascot.png" alt="Do-it mascot" width="140" />
 </p>
 
-<h3 align="center">Your personal AI chief-of-staff — owns your reminders, connectors, browser portals, and WhatsApp/Android flow without selling your privacy.</h3>
+<h3 align="center">Your personal AI chief-of-staff on WhatsApp — owns your reminders, connectors, and memory without selling your privacy.</h3>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-orange.svg" alt="License: Apache 2.0"></a>
   <img src="https://img.shields.io/badge/Relay-Go_1.26-00ADD8.svg" alt="Go 1.26">
-  <img src="https://img.shields.io/badge/App-Kotlin_+_Compose-7F52FF.svg" alt="Android Kotlin">
-  <img src="https://img.shields.io/badge/Pairing-Zero_Jugaad-22C55E.svg" alt="Easy Pairing">
+  <img src="https://img.shields.io/badge/Channel-WhatsApp_First-25D366.svg" alt="WhatsApp First">
+  <img src="https://img.shields.io/badge/Pairing-8_Digit_Code-22C55E.svg" alt="Easy Pairing">
 </p>
 
 ---
@@ -21,23 +21,22 @@
 
 Yo 👋 I'm Yuvraj (`yuvraj707sharma`), building this from India.
 
-We originally built **Do-it (DUIT)** as a WhatsApp-first personal assistant — real memory across chats, a commitment ledger that actually nags you on time, Gmail/Calendar/GitHub/Notion/Slack/Linear/Jira/Zoho tools, and a Jetpack Compose Android app with zero Firebase bloat.
+We built **Do-it (DUIT)** as a WhatsApp-first personal assistant — real memory across chats, a commitment ledger that actually nags you on time, and Gmail/Calendar/GitHub/Notion/Slack/Linear/Jira/Zoho actions with real receipts.
 
 Then Meta launched **Muse** natively in India inside WhatsApp. No point coping — competing as "yet another closed WhatsApp chatbot" makes zero sense when the platform itself ships one natively.
 
-So here's the pivot:
-1. **Everything we built is now open source under Apache 2.0** — run it on your own laptop, Raspberry Pi, old Android box, or cheap VPS. No lock-in, no hidden telemetry.
-2. **Next chapter (`desk/`)**: turning Do-it into a **private phone-to-desktop + local device assistant** — watch important messages *on your own phone*, run deep research across connected apps, trigger local desktop workflows (`desk/`), and keep sensitive chat/password stuff strictly on-device.
+So here's the move:
+1. **The full WhatsApp AI relay is now open source under Apache 2.0** — run it on your own laptop, Raspberry Pi, or cheap VPS. No lock-in, no hidden telemetry.
+2. **Next chapter (`desk/`)**: turning Do-it into a **WhatsApp-to-desktop + local assistant** — control your own machine remotely, research across your connected apps, and keep sensitive workflows strictly under your own keys.
 
 ---
 
 ## What actually works out of the box (no cap, tested)
 
-- **Go Relay (`relay/`)**: fast single-binary backend with WhatsApp (`whatsmeow`), Muse/Responses-compatible LLM client, deterministic prompt-prefix caching, and SQLite/in-memory/TiDB storage.
-- **Built-in Pairing Wizard (`/setup`)**: zero manual `openssl rand` nonsense — auto-generates `.env` encryption keys on boot and gives you an **8-digit WhatsApp pairing code** + **1-click Android app pairing code** straight from your browser.
+- **Go Relay (`relay/`)**: fast single-binary backend with WhatsApp (`whatsmeow`), Muse/Responses-compatible LLM client, deterministic prompt-prefix caching, and in-memory or TiDB/MySQL storage.
+- **Built-in WhatsApp Pairing UI (`/setup`)**: zero manual `openssl rand` nonsense — auto-generates `.env` encryption keys on boot and gives you an **8-digit WhatsApp pairing code** right in your browser (no annoying QR camera scanning needed).
 - **Memory Brain + Commitment Ledger**: remembers facts, people, preferences, and open loops (`"call mom tomorrow about dad's reports"`) and checks them off with proof — never hallucinates `"Done!"` without an Action Ledger receipt.
-- **Sentinel Security Firewall**: every write action goes through Tier 0–3 checks (read/draft auto, reversible reminders auto, emails/messages/submits require explicit confirmation, destructive deletes blocked).
-- **Android App (`android/`)**: pitch-dark Compose chat UI, voice notes, attachments, offline `AlarmManager` reminders (zero Firebase SDKs), and an **on-device Portal WebView** where passwords/OTPs get redacted before anything hits the server.
+- **Sentinel Security Firewall**: every write action goes through Tier 0–3 checks (read/draft auto, reversible reminders auto, sending emails/messages requires explicit reply confirmation, destructive deletes blocked).
 - **Connectors**: Google Workspace, GitHub, Notion, Slack, Linear, Jira, Zoho, LinkedIn, plus web search & dynamic connectors.
 
 ---
@@ -70,26 +69,16 @@ What the script does automatically:
 
 ---
 
-## Pairing your phone (Super Easy)
+## Pairing WhatsApp (Super Easy, 8-Digit Code)
 
-Open **`http://127.0.0.1:5122/setup`** in your browser. You get two cards right there:
+Open **`http://127.0.0.1:5122/setup`** in your browser:
 
-### 1. Pair WhatsApp (8-digit phone code, works on desktop without scanning flaky QRs)
 1. Type the WhatsApp number you want Do-it to run on (with country code, e.g. `919876543210` or `15551234567`).
+   *(A spare SIM or WhatsApp Business number works best so it acts cleanly as your personal assistant contact.)*
 2. Click **Get 8-Digit Pairing Code**.
-3. On your phone: **WhatsApp → Settings → Linked Devices → Link a Device → Link with phone number instead** → type the 8 characters.
-4. Done! The first connected number is automatically set as your owner/admin if `ADMIN_PHONE` wasn't already configured.
-
-> 💡 **Want WhatsApp status replies without a separate bot number?** You can link a dedicated second SIM/number, OR use the **Android app directly** with zero extra SIM card needed!
-
-### 2. Pair the Do-it Android App (1 click)
-1. Click **Generate App Pairing Code** on `/setup`.
-2. Build/install `android/` from Android Studio (or `./gradlew installDebug`), open the app:
-   - **On the same Wi-Fi**: `ALLOW_LAN=true` is already enabled in `.env.example`, so `/setup` shows your PC's exact LAN URL (`http://192.168.x.x:5122`) to paste into the app.
-   - **Over USB cable (`adb`)**: run `adb reverse tcp:5122 tcp:5122` and keep `http://127.0.0.1:5122` as the server URL!
-3. Enter your number + that generated pairing code → you're inside.
-
-*(Shortcut if WhatsApp is already linked: just send `/app-code` in WhatsApp to your bot and it replies with your mobile pairing code directly!)*
+3. On that phone: open **WhatsApp → Settings → Linked Devices → Link a Device → Link with phone number instead** → type the 8 characters.
+4. Done! The first number you connect is automatically set as owner/admin if `ADMIN_PHONE` wasn't already set in `.env`.
+5. Send `"hi"` or `"remind me tomorrow 9am to call mom"` on WhatsApp and you're live.
 
 ---
 
@@ -99,9 +88,8 @@ Open **`http://127.0.0.1:5122/setup`** in your browser. You get two cards right 
 Do-it/
 ├── assets/       # Original Do-it mascot & wordmarks
 ├── relay/        # Go backend (WhatsApp relay, Memory Brain, Sentinel policy, Tools, /setup UI)
-├── android/      # Kotlin + Jetpack Compose Android app (dark UI, Portal WebView, AlarmManager)
-├── desk/         # Upcoming desktop companion (laptop-to-mobile bridge & voice capture)
-├── docs/         # Legal templates, release notes & setup docs
+├── desk/         # Upcoming desktop companion (WhatsApp-to-laptop workflows & voice capture)
+├── docs/         # Docs & release notes
 ├── ops/          # Build/deploy helper scripts
 ├── setup.ps1     # Windows 1-command setup
 ├── setup.sh      # Linux/macOS 1-command setup
@@ -113,27 +101,21 @@ Do-it/
 ## Security model (non-negotiable stuff)
 
 - **Self-hosted by default**: `/setup` only responds to `localhost` / private LAN requests (or requests carrying your `ADMIN_DASHBOARD_SECRET` if exposed behind a reverse proxy).
-- **Sentinel Gate**: tool calls are bucketed cleanly; sending emails, creating external commits/issues, or submitting web forms hits explicit user confirmation (`Tier 2`).
-- **On-device Portal Redaction**: when using the Android Portal WebView on websites without an API connector, password/OTP/PIN/CVV fields are stripped to `[REDACTED]` in JavaScript *before* the DOM ever leaves your phone.
+- **Sentinel Gate**: tool calls are bucketed cleanly; sending emails, creating external commits/issues, or mutating external state hits explicit user confirmation (`Tier 2`).
 
 ---
 
 ## Running tests yourself
 
 ```bash
-# Go relay + e2e suite
 cd relay
 go test -count=1 ./...
-
-# Android unit tests
-cd ../android
-./gradlew testDebugUnitTest --no-daemon
 ```
 
 ---
 
 ## Want to build `desk/` with me?
 
-The whole point going forward is making your **phone + laptop act like one shared brain** — check `desk/README.md` if you're into Rust/Go/Tauri/Electron/Compose and wanna ship PRs.
+The whole point going forward is connecting your **WhatsApp + laptop as one personal operator** — check `desk/README.md` if you're into Go/Rust/TypeScript and wanna ship PRs.
 
 Apache 2.0 licensed — fork it, self-host it, break it, build something cooler. Star the repo if it helped you out ⭐

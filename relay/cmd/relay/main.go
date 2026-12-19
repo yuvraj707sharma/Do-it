@@ -289,9 +289,9 @@ func main() {
 
 	go func() {
 		log.Printf("[Do-it Relay] Listening on http://%s", bindAddr)
-		log.Printf("[Do-it Setup] Open http://127.0.0.1:%d/setup to pair WhatsApp & Android", cfg.PortRelay)
+		log.Printf("[Do-it Setup] Open http://127.0.0.1:%d/setup to pair your WhatsApp number", cfg.PortRelay)
 		if lanIP := detectLocalLANIP(); lanIP != "" && strings.HasPrefix(bindAddr, "0.0.0.0:") {
-			log.Printf("[Do-it Setup] LAN URL for Android app: http://%s:%d", lanIP, cfg.PortRelay)
+			log.Printf("[Do-it Setup] LAN URL for /setup: http://%s:%d/setup", lanIP, cfg.PortRelay)
 		}
 		if err := server.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
 			log.Fatalf("[DUIT Relay] HTTP server error: %v", err)

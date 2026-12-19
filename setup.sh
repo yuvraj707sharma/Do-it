@@ -39,7 +39,7 @@ echo "[+] Building Do-it Relay (relay/duit-core)..."
 echo "[+] Build done!"
 echo ""
 echo "Starting Do-it..."
-echo "Open http://127.0.0.1:5122/setup in your browser to pair WhatsApp & Android."
+echo "Open http://127.0.0.1:5122/setup in your browser to pair your WhatsApp number."
 echo ""
 
 if command -v xdg-open >/dev/null 2>&1; then

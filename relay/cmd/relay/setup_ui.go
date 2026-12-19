@@ -330,35 +330,21 @@ const setupPageHTML = `<!DOCTYPE html>
     <div class="header">
       <div class="brand">
         <img src="data:image/png;base64,%s" alt="Do-it" />
-        <span style="color:var(--muted);font-weight:600">Setup &amp; Pairing</span>
+        <span style="color:var(--muted);font-weight:600">WhatsApp Setup &amp; Pairing</span>
       </div>
       <span id="wa-pill" class="pill">Checking status...</span>
     </div>
 
     <div class="card">
-      <h2>1. Pair the Android App (Zero WhatsApp Setup Needed)</h2>
-      <p>Just want the mobile app + local AI agent right now? Enter your phone number (with country code) to bootstrap your owner account and generate a 1-time <code>XXXX-XXXX</code> app code.</p>
+      <h2>Link Your WhatsApp Number (8-Digit Code, No QR Camera Needed)</h2>
+      <p>Enter the WhatsApp number you want Do-it to run on (with country code — a spare SIM or WhatsApp Business number works best so it stays separate from your personal chats).</p>
       <div class="row">
-        <input id="app-phone" type="tel" placeholder="e.g. 919876543210" />
-        <button class="green" onclick="genAppCode()">Generate App Code</button>
-      </div>
-      <div id="app-code-box" class="code-box">
-        <div class="code-val" id="app-code-val"></div>
-        <div class="hint">In the Android app: paste this code into <b>Pairing Code</b>, enter the same phone number, and under <b>Custom server</b> set <code id="lan-url"></code></div>
-      </div>
-      <div id="app-err" class="err"></div>
-    </div>
-
-    <div class="card">
-      <h2>2. Link a WhatsApp Number (8-Digit Code, No QR Camera Needed)</h2>
-      <p>Want Do-it on WhatsApp too? Enter the WhatsApp number you want to act as your agent (a spare SIM or WhatsApp Business number works best so it doesn't loop with your own chats).</p>
-      <div class="row">
-        <input id="wa-phone" type="tel" placeholder="Agent WhatsApp number e.g. 919876543210" />
+        <input id="wa-phone" type="tel" placeholder="e.g. 919876543210 or 15551234567" />
         <button onclick="pairWhatsApp()">Get 8-Digit Code</button>
       </div>
       <div id="wa-code-box" class="code-box">
         <div class="code-val" id="wa-code-val"></div>
-        <div class="hint">On that phone: open <b>WhatsApp &rarr; Settings &rarr; Linked Devices &rarr; Link a Device &rarr; Link with phone number instead</b> and enter the code above.</div>
+        <div class="hint">On that phone: open <b>WhatsApp &rarr; Settings &rarr; Linked Devices &rarr; Link a Device &rarr; Link with phone number instead</b> and enter the code above. First connected number automatically becomes owner if <code>ADMIN_PHONE</code> is blank.</div>
       </div>
       <div id="wa-err" class="err"></div>
     </div>
@@ -381,40 +367,18 @@ const setupPageHTML = `<!DOCTYPE html>
         const res = await fetch('/setup/status' + authSuffix);
         if (!res.ok) return;
         const data = await res.json();
-        document.getElementById('lan-url').textContent = data.lan_url || location.origin;
         const pill = document.getElementById('wa-pill');
         if (data.whatsapp && data.whatsapp.paired) {
           pill.textContent = 'WhatsApp Paired (' + data.whatsapp.bot_phone + ')';
           pill.className = 'pill ok';
         } else {
-          pill.textContent = 'WhatsApp Not Paired (Optional)';
+          pill.textContent = 'WhatsApp Not Paired Yet';
           pill.className = 'pill';
-        }
-        if (data.whatsapp && data.whatsapp.admin_phone && !document.getElementById('app-phone').value) {
-          document.getElementById('app-phone').value = data.whatsapp.admin_phone;
         }
         document.getElementById('llm-status').textContent = data.has_llm
           ? 'Model API key detected in .env — ready to chat!'
           : 'No META_MODEL_API_KEY in .env yet — add your key in .env and restart.';
       } catch (_) {}
-    }
-
-    async function genAppCode() {
-      const errEl = document.getElementById('app-err');
-      errEl.style.display = 'none';
-      const phone = document.getElementById('app-phone').value.trim();
-      const res = await fetch('/setup/app-code' + authSuffix, {
-        method: 'POST', headers: {'Content-Type':'application/json'},
-        body: JSON.stringify({phone})
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        errEl.textContent = data.error || 'Failed to generate code';
-        errEl.style.display = 'block';
-        return;
-      }
-      document.getElementById('app-code-val').textContent = data.code;
-      document.getElementById('app-code-box').style.display = 'block';
     }
 
     async function pairWhatsApp() {
