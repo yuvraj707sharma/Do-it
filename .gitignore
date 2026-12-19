@@ -1,0 +1,40 @@
+# Environment and secrets
+.env
+.env.local
+*.key
+*.pem
+
+# Go build artifacts
+dist/
+relay/dist/
+relay/bin/
+*.exe
+duit-core
+relay/duit-core
+
+# Rust build artifacts
+brain/target/
+brain/*.pdb
+
+# Android build artifacts & local SDK/signing config
+android/.gradle/
+android/build/
+android/*/build/
+android/local.properties
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# WhatsApp session data
+*.db
+*.sqlite
+/session/
+relay/session/
+
+# OS and IDE files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

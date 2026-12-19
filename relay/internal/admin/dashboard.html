@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DUIT Chief of Staff — Beta Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --card-bg: #ffffff;
+      --card-border: #e8e4dc;
+      --text-main: #18181b;
+      --text-muted: #71717a;
+      --text-sub: #a1a1aa;
+      --primary-red: #e11d48;
+      --red-hover: #be123c;
+      --red-light: #fff1f2;
+      --red-border: #fecdd3;
+      --amber: #f59e0b;
+      --amber-hover: #d97706;
+      --amber-light: #fef3c7;
+      --amber-border: #fde68a;
+      --green: #21ca63;
+      --green-dark: #10b981;
+      --green-light: #ecfdf5;
+      --green-border: #a7f3d0;
+      --danger: #ef4444;
+      --line: #e4e0d6;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    body {
+      background-color: var(--bg);
+      background-image: 
+        radial-gradient(circle at 10% 15%, rgba(225, 29, 72, 0.03) 0%, transparent 40%),
+        radial-gradient(circle at 90% 85%, rgba(245, 158, 11, 0.04) 0%, transparent 45%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 2rem 1.5rem;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand-area {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .brand-logo {
+      font-size: 2.1rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: var(--text-main);
+      line-height: 1;
+      display: inline-flex;
+      align-items: baseline;
+      text-decoration: none;
+    }
+    .brand-dot {
+      color: var(--green);
+      font-size: 2.3rem;
+      line-height: 0;
+      margin-left: 1px;
+    }
+    .badge-node {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--red-light);
+      color: var(--primary-red);
+      border: 1px solid var(--red-border);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.28rem 0.7rem;
+      border-radius: 9999px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .node-pulse {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 rgba(33, 202, 99, 0.4);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(33, 202, 99, 0.7); }
+      70% { box-shadow: 0 0 0 6px rgba(33, 202, 99, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(33, 202, 99, 0); }
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    button {
+      cursor: pointer;
+      border: none;
+      outline: none;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 0.55rem 1rem;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .btn-outline {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      color: var(--text-main);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+    .btn-outline:hover {
+      background: #fbf9f6;
+      border-color: #d1ccbe;
+      transform: translateY(-1px);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary-red) 0%, var(--red-hover) 100%);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(225, 29, 72, 0.25);
+    }
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.35);
+    }
+    .btn-amber {
+      background: linear-gradient(135deg, var(--amber) 0%, var(--amber-hover) 100%);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.25);
+    }
+    .btn-amber:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+    }
+    .btn-danger-ghost {
+      background: var(--red-light);
+      border: 1px solid var(--red-border);
+      color: #b91c1c;
+    }
+    .btn-danger-ghost:hover {
+      background: #fee2e2;
+      border-color: #fca5a5;
+    }
+    .btn-success {
+      background: var(--green-dark);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(16, 185, 129, 0.25);
+    }
+    .btn-success:hover {
+      background: #059669;
+      transform: translateY(-1px);
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+    .stat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 1.4rem 1.5rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02), 0 8px 16px -4px rgba(0, 0, 0, 0.03);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .stat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.03), 0 12px 24px -6px rgba(0, 0, 0, 0.05);
+    }
+    .stat-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+    }
+    .stat-active::before { background: var(--green); }
+    .stat-waitlist::before { background: var(--amber); }
+    .stat-blocked::before { background: var(--danger); }
+    .stat-spend::before { background: var(--primary-red); }
+
+    .stat-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.6rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .stat-icon {
+      font-size: 1rem;
+    }
+    .stat-value {
+      font-size: 2.1rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+    }
+    .stat-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.4rem;
+      font-weight: 500;
+    }
+
+    /* Table Container */
+    .table-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02), 0 12px 24px -6px rgba(0, 0, 0, 0.04);
+      overflow: hidden;
+    }
+    .table-toolbar {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      background: #ffffff;
+    }
+    .search-box-wrapper {
+      position: relative;
+      flex: 1;
+      max-width: 380px;
+    }
+    .search-input {
+      width: 100%;
+      background: #fbf9f6;
+      border: 1.5px solid var(--line);
+      border-radius: 10px;
+      padding: 0.6rem 1rem 0.6rem 2.2rem;
+      color: var(--text-main);
+      font-size: 0.875rem;
+      transition: all 0.15s ease;
+    }
+    .search-input:focus {
+      background: #ffffff;
+      border-color: var(--primary-red);
+      box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.1);
+      outline: none;
+    }
+    .search-icon {
+      position: absolute;
+      left: 0.8rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      pointer-events: none;
+    }
+    .filter-tabs {
+      display: flex;
+      gap: 0.4rem;
+      background: #f3efe6;
+      padding: 0.3rem;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+    }
+    .filter-btn {
+      padding: 0.4rem 0.85rem;
+      font-size: 0.8rem;
+      border-radius: 8px;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+    .filter-btn.active {
+      background: #ffffff;
+      color: var(--text-main);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .table-container {
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.875rem;
+    }
+    th {
+      padding: 0.85rem 1.25rem;
+      background: #fcfbfa;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border-bottom: 1px solid var(--line);
+    }
+    td {
+      padding: 1.1rem 1.25rem;
+      border-bottom: 1px solid #f1eee7;
+      vertical-align: middle;
+      color: var(--text-main);
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    tr:hover td {
+      background: #fdfcf9;
+    }
+
+    .user-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+    .user-name {
+      font-weight: 700;
+      color: var(--text-main);
+      font-size: 0.92rem;
+    }
+    .btn-rename {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-sub);
+      cursor: pointer;
+      font-size: 0.8rem;
+      padding: 0.15rem 0.35rem;
+      border-radius: 6px;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      line-height: 1;
+    }
+    .btn-rename:hover {
+      color: var(--primary-red);
+      background: var(--red-light);
+      border-color: var(--red-border);
+    }
+    .user-phone {
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      letter-spacing: -0.01em;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 9999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .badge-active {
+      background: var(--green-light);
+      color: #065f46;
+      border: 1px solid var(--green-border);
+    }
+    .badge-waitlist {
+      background: var(--amber-light);
+      color: #92400e;
+      border: 1px solid var(--amber-border);
+    }
+    .badge-blocked {
+      background: var(--red-light);
+      color: #991b1b;
+      border: 1px solid var(--red-border);
+    }
+    .badge-source {
+      background: #f4f0e6;
+      color: #57534e;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      border: 1px solid var(--line);
+    }
+
+    .action-group {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+    .action-btn {
+      padding: 0.4rem 0.75rem;
+      font-size: 0.76rem;
+      border-radius: 8px;
+    }
+    .btn-chat {
+      background: #f4f0e6;
+      color: #44403c;
+      border: 1px solid var(--line);
+    }
+    .btn-chat:hover {
+      background: #e7e2d4;
+      color: #1c1917;
+    }
+
+    /* Chat Modal */
+    .chat-modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(4px);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .chat-modal-backdrop.show {
+      display: flex;
+    }
+    .chat-modal-content {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 640px;
+      height: 80vh;
+      max-height: 800px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.15);
+      overflow: hidden;
+      animation: modalPop 0.2s ease-out;
+    }
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .chat-modal-header {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #faf8f5;
+    }
+    .btn-close-modal {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--text-muted);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+    .btn-close-modal:hover {
+      background: #eee;
+      color: var(--text-main);
+    }
+    .chat-messages-container {
+      padding: 1.5rem;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      background: #fbf9f6;
+    }
+    .chat-bubble {
+      max-width: 82%;
+      padding: 0.75rem 1rem;
+      border-radius: 14px;
+      font-size: 0.88rem;
+      line-height: 1.45;
+      word-break: break-word;
+      white-space: pre-wrap;
+    }
+    .bubble-user {
+      align-self: flex-end;
+      background: #e8e4dc;
+      color: #18181b;
+      border-bottom-right-radius: 4px;
+    }
+    .bubble-assistant {
+      align-self: flex-start;
+      background: #ffffff;
+      color: #18181b;
+      border: 1px solid #e2ddd5;
+      border-bottom-left-radius: 4px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    }
+    .bubble-sender {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.25rem;
+    }
+    .bubble-user .bubble-sender {
+      color: #71717a;
+      text-align: right;
+    }
+    .bubble-assistant .bubble-sender {
+      color: var(--primary-red);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      padding: 0.85rem 1.35rem;
+      border-radius: 12px;
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 0.875rem;
+      font-weight: 600;
+      border: 1.5px solid var(--line);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+      display: none;
+      z-index: 1000;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .toast.show {
+      display: flex;
+      animation: slideIn 0.25s ease forwards;
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand-area">
+        <a href="/admin" class="brand-logo">duit<span class="brand-dot">•</span></a>
+        <h1 style="font-size:1.25rem; font-weight:800; color:var(--text-main); letter-spacing:-0.02em;">DUIT Admin</h1>
+        <div class="badge-node">
+          <span class="node-pulse"></span>
+          Live Beta Node
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn-outline" onclick="loadUsers()">
+          <span>↻</span> Refresh
+        </button>
+        <form method="POST" action="/admin/logout" style="display:inline;">
+          <button type="submit" class="btn-outline">
+            Sign Out ↗
+          </button>
+        </form>
+      </div>
+    </header>
+
+    <div class="stats-grid">
+      <div class="stat-card stat-active">
+        <div class="stat-label">
+          <span>Active Users</span>
+          <span class="stat-icon">👥</span>
+        </div>
+        <div class="stat-value" id="stat-active">-</div>
+        <div class="stat-sub">Granted WhatsApp access</div>
+      </div>
+      <div class="stat-card stat-waitlist">
+        <div class="stat-label">
+          <span>Waitlist Queue</span>
+          <span class="stat-icon">⏳</span>
+        </div>
+        <div class="stat-value" id="stat-waitlist">-</div>
+        <div class="stat-sub">Pending review</div>
+      </div>
+      <div class="stat-card stat-blocked">
+        <div class="stat-label">
+          <span>Blocked Users</span>
+          <span class="stat-icon">🚫</span>
+        </div>
+        <div class="stat-value" id="stat-blocked">-</div>
+        <div class="stat-sub">Revoked access</div>
+      </div>
+      <div class="stat-card stat-spend">
+        <div class="stat-label">
+          <span>Today's Meta Spend (IST)</span>
+          <span class="stat-icon">💳</span>
+        </div>
+        <div class="stat-value" id="stat-spend">$0.0000</div>
+        <div class="stat-sub">Hard cap: $0.30/user/day</div>
+      </div>
+    </div>
+
+    <div class="table-card">
+      <div class="table-toolbar">
+        <div class="search-box-wrapper">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="search-box" class="search-input" placeholder="Search by phone, name, email..." oninput="filterUsers()">
+        </div>
+        <div class="filter-tabs">
+          <button class="filter-btn active" onclick="setTab('all', this)">All Users</button>
+          <button class="filter-btn" onclick="setTab('waitlist', this)">Waitlist</button>
+          <button class="filter-btn" onclick="setTab('active', this)">Active</button>
+          <button class="filter-btn" onclick="setTab('blocked', this)">Blocked</button>
+        </div>
+      </div>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>User</th>
+              <th>Email</th>
+              <th>Persona / Use Case</th>
+              <th>Source</th>
+              <th>Google</th>
+              <th>Today's Spend</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="user-rows">
+            <tr>
+              <td colspan="8" style="text-align:center; padding: 3rem; color: var(--text-muted);">
+                Loading registered users...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chat History Modal -->
+  <div id="chat-modal" class="chat-modal-backdrop" onclick="closeChatModal(event)">
+    <div class="chat-modal-content" onclick="event.stopPropagation()">
+      <div class="chat-modal-header">
+        <div>
+          <h3 id="chat-modal-title" style="font-size:1.1rem; font-weight:700; color:var(--text-main);">Chat History</h3>
+          <p id="chat-modal-subtitle" style="font-size:0.8rem; color:var(--text-muted); font-family:'JetBrains Mono', monospace; margin-top:2px;">+91XXXXXXXXXX</p>
+        </div>
+        <div style="display:flex; gap:0.5rem; align-items:center;">
+          <button class="btn-close-modal" onclick="refreshCurrentChat()" title="Refresh Chat">↻</button>
+          <button class="btn-close-modal" onclick="closeChatModal()" title="Close">✕</button>
+        </div>
+      </div>
+      <div id="chat-messages" class="chat-messages-container">
+        <!-- Messages loaded here -->
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    let allUsers = [];
+    let currentFilter = 'all';
+
+    async function loadUsers() {
+      try {
+        const res = await fetch('/admin/api/users');
+        if (res.status === 401) {
+          window.location.reload();
+          return;
+        }
+        const data = await res.json();
+        allUsers = data.users || [];
+        updateStats(data.stats);
+        renderTable();
+      } catch (e) {
+        showToast('Failed to load users: ' + e.message, true);
+      }
+    }
+
+    function updateStats(stats) {
+      if (!stats) return;
+      document.getElementById('stat-active').textContent = stats.active_count || 0;
+      document.getElementById('stat-waitlist').textContent = stats.waitlist_count || 0;
+      document.getElementById('stat-blocked').textContent = stats.blocked_count || 0;
+      document.getElementById('stat-spend').textContent = '$' + (stats.total_spend_ist || 0).toFixed(4);
+    }
+
+    function setTab(filter, btn) {
+      currentFilter = filter;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderTable();
+    }
+
+    function filterUsers() {
+      renderTable();
+    }
+
+    function renderTable() {
+      const q = (document.getElementById('search-box').value || '').toLowerCase();
+      const tbody = document.getElementById('user-rows');
+
+      const filtered = allUsers.filter(u => {
+        const state = (u.state || 'WAITLIST').toLowerCase();
+        if (currentFilter !== 'all' && state !== currentFilter) return false;
+        if (!q) return true;
+        return (u.phone || '').toLowerCase().includes(q) ||
+               (u.name || '').toLowerCase().includes(q) ||
+               (u.email || '').toLowerCase().includes(q) ||
+               (u.use_case || '').toLowerCase().includes(q);
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding: 3rem; color: var(--text-muted); font-weight:500;">No matching users found.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(u => {
+        const stateUpper = (u.state || 'WAITLIST').toUpperCase();
+        let badgeClass = 'badge-waitlist';
+        if (stateUpper === 'ACTIVE') badgeClass = 'badge-active';
+        else if (stateUpper === 'BLOCKED' || stateUpper === 'SUSPENDED') badgeClass = 'badge-blocked';
+
+        const gConnBadge = u.google_connected 
+          ? '<span style="color:#059669; font-weight:700; display:inline-flex; align-items:center; gap:0.25rem;"><span style="color:#10b981;">●</span> Linked</span>' 
+          : '<span style="color:#a1a1aa; font-weight:500;">Not linked</span>';
+
+        let actionBtns = '';
+        if (stateUpper === 'WAITLIST') {
+          actionBtns += `<button class="btn-primary action-btn" onclick="approveUser('${u.phone}', '${escapeHtml(u.name || '')}')">✓ Approve & Notify</button>`;
+          actionBtns += `<button class="btn-danger-ghost action-btn" onclick="revokeUser('${u.phone}')">Reject</button>`;
+        } else if (stateUpper === 'ACTIVE') {
+          actionBtns += `<button class="btn-danger-ghost action-btn" onclick="revokeUser('${u.phone}')">Revoke</button>`;
+          actionBtns += `<button class="btn-amber action-btn" onclick="resetBudget('${u.phone}')">Reset Budget</button>`;
+        } else if (stateUpper === 'BLOCKED') {
+          actionBtns += `<button class="btn-success action-btn" onclick="approveUser('${u.phone}', '${escapeHtml(u.name || '')}')">Reactivate</button>`;
+        }
+        actionBtns += `<button class="btn-chat action-btn" onclick="openChatModal('${u.phone}', '${escapeHtml(u.name || 'Anonymous')}')" title="View Recent Conversation">💬 Chat</button>`;
+
+        return `
+          <tr>
+            <td>
+              <div class="user-info">
+                <div style="display: flex; align-items: center; gap: 0.35rem;">
+                  <span class="user-name">${escapeHtml(u.name || 'Anonymous')}</span>
+                  <button class="btn-rename" onclick="renameUser('${u.phone}', '${escapeHtml(u.name || '')}')" title="Edit Name">✏️</button>
+                </div>
+                <span class="user-phone">+${escapeHtml(u.phone)}</span>
+              </div>
+            </td>
+            <td>${escapeHtml(u.email || '—')}</td>
+            <td style="max-width: 260px; word-break: break-word; color: #52525b; font-size: 0.84rem;">${escapeHtml(u.use_case || '—')}</td>
+            <td><span class="badge badge-source">${escapeHtml(u.source || 'whatsapp_dm')}</span></td>
+            <td>${gConnBadge}</td>
+            <td style="font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; font-weight:600;">$${(u.today_spend || 0).toFixed(4)} <span style="color:#a1a1aa; font-weight:400;">/ $0.30</span></td>
+            <td><span class="badge ${badgeClass}">${stateUpper}</span></td>
+            <td>
+              <div class="action-group">
+                ${actionBtns}
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function renameUser(phone, currentName) {
+      const defaultVal = (currentName === 'Anonymous' || !currentName) ? '' : currentName;
+      const newName = prompt(`Enter name for +${phone}:`, defaultVal);
+      if (newName === null) return;
+      const trimmed = newName.trim();
+      try {
+        const res = await fetch('/admin/api/user/rename', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ phone, name: trimmed })
+        });
+        const data = await res.json();
+        if (res.ok) {
+          showToast(data.message || 'Name updated successfully.');
+          loadUsers();
+        } else {
+          showToast(data.error || 'Failed to update name', true);
+        }
+      } catch (e) {
+        showToast('Network error: ' + e.message, true);
+      }
+    }
+
+    async function approveUser(phone, existingName) {
+      let name = (existingName && existingName !== 'Anonymous') ? existingName : '';
+      if (!name) {
+        const input = prompt(`Grant DUIT access to +${phone}.\nEnter user's name (optional):`, '');
+        if (input === null) return;
+        name = input.trim();
+      } else {
+        if (!confirm(`Grant DUIT access to +${phone} (${name}) and send WhatsApp welcome message?`)) return;
+      }
+      try {
+        const res = await fetch('/admin/api/approve', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ phone, name })
+        });
+        const data = await res.json();
+        if (res.ok) {
+          showToast(data.message || `+${phone} approved successfully.`);
+          loadUsers();
+        } else {
+          showToast(data.error || 'Failed to approve user', true);
+        }
+      } catch (e) {
+        showToast('Network error: ' + e.message, true);
+      }
+    }
+
+    async function revokeUser(phone) {
+      if (!confirm(`Revoke DUIT access for +${phone}?`)) return;
+      try {
+        const res = await fetch('/admin/api/revoke', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ phone })
+        });
+        const data = await res.json();
+        if (res.ok) {
+          showToast(data.message || `+${phone} revoked.`);
+          loadUsers();
+        } else {
+          showToast(data.error || 'Failed to revoke user', true);
+        }
+      } catch (e) {
+        showToast('Network error: ' + e.message, true);
+      }
+    }
+
+    async function resetBudget(phone) {
+      if (!confirm(`Reset today's Meta AI spend for +${phone} back to $0.00?`)) return;
+      try {
+        const res = await fetch('/admin/api/reset-budget', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ phone })
+        });
+        const data = await res.json();
+        if (res.ok) {
+          showToast(data.message || `Budget reset for +${phone}.`);
+          loadUsers();
+        } else {
+          showToast(data.error || 'Failed to reset budget', true);
+        }
+      } catch (e) {
+        showToast('Network error: ' + e.message, true);
+      }
+    }
+
+    function showToast(msg, isError) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.style.borderLeft = isError ? '4px solid var(--danger)' : '4px solid var(--green)';
+      toast.classList.add('show');
+      setTimeout(() => { toast.classList.remove('show'); }, 3500);
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str).replace(/[&<>"']/g, function(m) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
+      });
+    }
+
+    let currentChatPhone = '';
+    let currentChatName = '';
+
+    async function openChatModal(phone, name) {
+      currentChatPhone = phone;
+      currentChatName = name;
+      document.getElementById('chat-modal-title').textContent = (name && name !== 'Anonymous') ? name : 'Chat History';
+      document.getElementById('chat-modal-subtitle').textContent = '+' + phone;
+      document.getElementById('chat-messages').innerHTML = '<div style="text-align:center; padding:3rem; color:var(--text-muted);">Loading conversation...</div>';
+      document.getElementById('chat-modal').classList.add('show');
+      await refreshCurrentChat();
+    }
+
+    function closeChatModal(e) {
+      if (e && e.target && e.target.id !== 'chat-modal') return;
+      document.getElementById('chat-modal').classList.remove('show');
+    }
+
+    async function refreshCurrentChat() {
+      if (!currentChatPhone) return;
+      const container = document.getElementById('chat-messages');
+      try {
+        const res = await fetch(`/admin/api/user/turns?phone=${encodeURIComponent(currentChatPhone)}&limit=30`);
+        if (!res.ok) throw new Error('Status ' + res.status);
+        const data = await res.json();
+        const turns = data.turns || [];
+        if (turns.length === 0) {
+          container.innerHTML = '<div style="text-align:center; padding:3rem; color:var(--text-muted);">No messages found for this user yet.</div>';
+          return;
+        }
+        container.innerHTML = turns.map(t => {
+          const isUser = t.role === 'user';
+          const bubbleClass = isUser ? 'bubble-user' : 'bubble-assistant';
+          const senderLabel = isUser ? (currentChatName && currentChatName !== 'Anonymous' ? currentChatName : 'User') : 'DUIT';
+          return `
+            <div class="chat-bubble ${bubbleClass}">
+              <div class="bubble-sender">${escapeHtml(senderLabel)}</div>
+              <div>${escapeHtml(t.content)}</div>
+            </div>
+          `;
+        }).join('');
+        container.scrollTop = container.scrollHeight;
+      } catch (err) {
+        container.innerHTML = `<div style="text-align:center; padding:2rem; color:var(--danger);">Failed to load chat: ${escapeHtml(err.message)}</div>`;
+      }
+    }
+
+    // Initial load
+    loadUsers();
+    setInterval(loadUsers, 30000); // Auto-refresh every 30s
+  </script>
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DUIT — Admin Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --card-bg: #ffffff;
+      --card-border: #e8e4dc;
+      --text-main: #18181b;
+      --text-muted: #71717a;
+      --primary-red: #e11d48;
+      --red-hover: #be123c;
+      --red-light: #fff1f2;
+      --red-border: #fecdd3;
+      --amber: #f59e0b;
+      --green: #21ca63;
+      --line: #e4e0d6;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    body {
+      background-color: var(--bg);
+      background-image: 
+        radial-gradient(circle at 15% 20%, rgba(225, 29, 72, 0.04) 0%, transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(245, 158, 11, 0.05) 0%, transparent 45%);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 1.5rem;
+      -webkit-font-smoothing: antialiased;
+    }
+    .login-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 420px;
+      padding: 2.5rem 2.25rem;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.03), 0 20px 25px -5px rgba(0, 0, 0, 0.04), 0 0 0 1px rgba(0, 0, 0, 0.02);
+    }
+    .brand-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.75rem;
+    }
+    .brand-logo {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: var(--text-main);
+      line-height: 1;
+      display: inline-flex;
+      align-items: baseline;
+    }
+    .brand-dot {
+      color: var(--green);
+      font-size: 2.2rem;
+      line-height: 0;
+      margin-left: 1px;
+    }
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: var(--red-light);
+      color: var(--primary-red);
+      border: 1px solid var(--red-border);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 9999px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .brand-pill::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--primary-red);
+    }
+    h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 0.4rem;
+      letter-spacing: -0.02em;
+    }
+    p {
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      line-height: 1.5;
+      margin-bottom: 1.75rem;
+    }
+    .form-group {
+      margin-bottom: 1.35rem;
+    }
+    label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    input[type="password"] {
+      width: 100%;
+      background: #fbf9f6;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      color: var(--text-main);
+      font-size: 0.95rem;
+      font-family: 'JetBrains Mono', monospace;
+      transition: all 0.15s ease;
+    }
+    input[type="password"]:focus {
+      background: #ffffff;
+      border-color: var(--primary-red);
+      box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.12);
+      outline: none;
+    }
+    button {
+      width: 100%;
+      background: linear-gradient(135deg, var(--primary-red) 0%, var(--red-hover) 100%);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 0.9rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      box-shadow: 0 4px 14px rgba(225, 29, 72, 0.28);
+    }
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(225, 29, 72, 0.38);
+    }
+    button:active {
+      transform: translateY(0);
+    }
+    .error-box {
+      background: #fef2f2;
+      border: 1px solid var(--red-border);
+      color: #b91c1c;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .footer-note {
+      margin-top: 1.5rem;
+      text-align: center;
+      font-size: 0.78rem;
+      color: #a1a1aa;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-card">
+    <div class="brand-header">
+      <div class="brand-logo">duit<span class="brand-dot">•</span></div>
+      <span class="brand-pill">Admin Console</span>
+    </div>
+    
+    <h2>Admin Authentication</h2>
+    <p>Sign in with your node secret to review waitlist signups, approve beta users, and manage budgets.</p>
+
+    <div id="error-msg" class="error-box" style="display:none;">
+      <span>⚠️</span> Invalid admin secret. Access denied.
+    </div>
+
+    <form method="POST" action="/admin/login">
+      <div class="form-group">
+        <label for="secret">Admin Secret</label>
+        <input type="password" id="secret" name="secret" placeholder="Enter ADMIN_DASHBOARD_SECRET" required autofocus>
+      </div>
+      <button type="submit">Sign In to Dashboard →</button>
+    </form>
+    
+    <div class="footer-note">
+      Secured by DUIT Sentinel · 256-bit AES Vault
+    </div>
+  </div>
+
+  <script>
+    if (window.location.search.includes('error=invalid_secret')) {
+      document.getElementById('error-msg').style.display = 'flex';
+    }
+  </script>
+</body>
+</html>
