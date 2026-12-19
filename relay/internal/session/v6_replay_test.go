@@ -44,6 +44,9 @@ func TestV6_PersonaAndNowBucket(t *testing.T) {
 	if !strings.Contains(DefaultDuitSystemPrompt, "open_portal_browser") || !strings.Contains(DefaultDuitSystemPrompt, "now_bucket") {
 		t.Fatalf("expected DefaultDuitSystemPrompt to document open_portal_browser and now_bucket rules")
 	}
+	if !strings.Contains(DefaultDuitSystemPrompt, "Do-it (DUIT)") || !strings.Contains(DefaultDuitSystemPrompt, "NEVER say you are Muse") {
+		t.Fatalf("expected DefaultDuitSystemPrompt to enforce Do-it (DUIT) identity")
+	}
 
 	ist := time.FixedZone("IST", 5*3600+30*60)
 	cases := []struct {
